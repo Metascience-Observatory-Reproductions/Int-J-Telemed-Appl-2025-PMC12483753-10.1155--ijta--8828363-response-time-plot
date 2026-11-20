@@ -60,6 +60,14 @@ Fig. 8 (ms). Complete list in `compare.csv`.
 <tr><td>50</td><td>472.265</td><td>472.265</td><td>4.12e-04</td></tr>
 </table>
 
+## Figure overlays
+
+Red rings mark published dots that `replay.py` reproduces, black `+` marks the generated value at the dot's own trial number, and a grey ring would mark an extracted dot that is not reproduced (none in this figure).
+
+![Figure 8: 50 of 50 points reproduced](overlays/figure_8_overlay.png)
+
+Figure 8 of Swetha et al. 2025 (CC BY 4.0), with markers added.
+
 ## Supporting observations (`python checks.py`)
 
 1. The axis calibration is clean: the five labelled y ticks fit a straight line to within 0.00026 ms, and the marker x positions equal the trial numbers 1-50 to within 0.00017 trials.
@@ -144,6 +152,7 @@ cover the rest of the reproduction.
 | `replay.py` | regenerates the values with NumPy only and compares them; writes `compare.csv` |
 | `compare.csv` | published, generated, diff for each trial |
 | `checks.py` | the supporting observations above |
+| `make_overlays.py`, `overlays/` | draws the reproduced dots and generated values on Fig. 8 (needs PyMuPDF, matplotlib and the PDF in `sources/`); writes `overlays/figure_8_overlay.png` |
 | `screen/` | transcription of Table 2 and the (timed-out) screen output for it |
 | `requirements.txt` | `numpy` |
 | `rngdetect_replay_kit/` | the `rngdetect` replay kit: `published_values.csv` (each matched value with its sheet and cell), `replay.py`, and the `compare.csv` they write |
@@ -154,6 +163,7 @@ cover the rest of the reproduction.
 pip install -r requirements.txt
 python replay.py
 python checks.py
+python make_overlays.py
 cd rngdetect_replay_kit && python replay.py
 ```
 
